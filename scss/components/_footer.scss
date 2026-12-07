@@ -24,9 +24,8 @@
     padding:0;
   }
   h2 {
-    @include body(false);
+    @include footer-heading;
     color: #fff;
-    font-weight:600;
     margin-bottom: 1rem;
   }
   ul {

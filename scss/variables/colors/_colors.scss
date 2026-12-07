@@ -1,3 +1,7 @@
+//BASE
+$white: #ffffff;
+$text-inverse-color: $white;
+
 // TEXT COLORS
 $primary-text-color: #303030;
 $muted-text-color: #4b5563;
@@ -7,7 +11,7 @@ $heading-accent-color: #036F54;
 $eyebrow-border-color: #ffc619;
 
 //BUTTONS
-$button-primary-text-color: #ffffff;
+$button-primary-text-color: $white;
 $button-primary-bg: #282c35;
 $button-primary-hover-bg: #4D545E;
 $button-secondary-text-color: #036f54;
@@ -34,3 +38,16 @@ $hero-bg: #eefdf7; //E8F8F2
 $card-border-gold: #f59e0b;
 $card-border-green: #10b981;
 $card-border-purple: #aa0bf5;
+
+//SURFACES
+$surface-mint: #EEFDF7;
+$surface-dark: #303030;
+$surface-dark-raised: #3d3d3d;
+$surface-cream: #fbfaf6;
+
+//BORDERS
+$divider-color: #ececec;
+$border-dark-color: #5a5a5a;
+
+//OVERLAY
+$scrim-color: rgba(0, 0, 0, .6);

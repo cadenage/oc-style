@@ -21,6 +21,12 @@
     &-text {
         @include body(false);
     }
+    &-footer {
+        margin-top: auto;
+        a, button {
+            width: 100%;
+        }
+    }
 
 }
 .card-container {

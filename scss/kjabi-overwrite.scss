@@ -2,7 +2,7 @@
 @use "mixins" as *;
 
 :root {
-  --header-border-color: #ececec;
+  --header-border-color: #{$divider-color};
   /*nav*/
   --nav-link-color: #393939;
 
@@ -25,6 +25,9 @@
 body .text-output.text-output {
   line-height: 1.6;
 }
+body {
+    color: $primary-text-color;
+}
 a,
 button,
 input,
@@ -41,8 +44,18 @@ h2 {
 h3 {
     @include title;
 }
+a {
+    color: $primary-text-color;
+    &:hover,
+    &:focus {
+        text-decoration: none;
+    }
+}
 .eyebrow {
     @include eyebrow;
+    &__left {
+        @include eyebrow($left: true);
+    }
 }
 .oc-card {
     @include oc-card;
