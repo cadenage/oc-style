@@ -7,6 +7,11 @@
 
 .card {
     @include oc-card($isGrey: false);
+    >div {
+        &:not(:last-of-type) {
+            margin-bottom: 1rem;
+        }
+    }
     &-body {
         display: flex;
         gap: 1rem;
