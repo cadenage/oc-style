@@ -7,9 +7,14 @@
 @use "../mixins/list-reset" as *;
 
 .hero-content {
-  &__left {}
+  &__left {
+    > div {
+      &:not(:last-of-type) {
+        margin-bottom: 1.5rem;
+      }
+    }
+  }
   &__title {
-    margin-bottom: 1.5rem;
     h1,
     .eyebrow {
       margin-bottom: 1.5rem;
@@ -29,7 +34,9 @@
     gap: 1rem;
     flex-wrap: wrap;
     [class$="-button"] {
-      @include mq($tablet, true) {
+      @include mq(
+        $screen-width: $tablet, 
+        $max-width: true) {
         width: 100%;
       }
     }
@@ -38,6 +45,7 @@
     ul {
       @include list-reset;
       display: flex;
+      flex-wrap: wrap;
       gap: 1rem;
       li {
         @include small-text;
