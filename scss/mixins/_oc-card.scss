@@ -6,6 +6,8 @@
     $padding: 1.5rem 1rem,
     $padding-tablet: 2rem 1.5rem
     ) {
+    display: flex;
+    flex-direction: column;
     border: 1px solid $card-border-color;
     border-radius: .75rem;
     padding: $padding;

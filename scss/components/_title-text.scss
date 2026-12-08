@@ -7,9 +7,6 @@
     > div {
         &:not(:last-of-type){
             margin-bottom: 1.5rem;
-            // @include mq($tablet) {
-            //     margin-bottom: 2.5rem;
-            // }
         }
     }
     &__title {
@@ -33,6 +30,22 @@
             margin: 0 auto;
             display: inline-flex;
         }    
+    }
+    &__split {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        @include mq($tablet) {
+            gap: 1.5rem;
+            justify-content: space-between;
+            align-items: end;
+        }
+        >div {
+            margin-bottom: 0;
+        }
+        .title-text__title {
+            text-align: left;
+        }
     }
 }
 .mission-quote {

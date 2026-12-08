@@ -4,8 +4,10 @@
 @use "../mixins/mq" as *;
 @use "../mixins/oc-card" as *;
 @use "../mixins/pill" as *;
+@use "../mixins/list-reset" as *;
 
 .hero-content {
+  &__left {}
   &__title {
     margin-bottom: 1.5rem;
     h1,
@@ -21,9 +23,29 @@
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
-    // @include mq($tablet) {
-    //   flex-wrap: nowrap;
-    // }
+  }
+  &__cta-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    [class$="-button"] {
+      @include mq($tablet, true) {
+        width: 100%;
+      }
+    }
+  }
+  &__bullets {
+    ul {
+      @include list-reset;
+      display: flex;
+      gap: 1rem;
+      li {
+        @include small-text;
+        i {
+          color: $heading-accent-color;
+        }
+      }
+    }
   }
 }
 .hero-price-card {
