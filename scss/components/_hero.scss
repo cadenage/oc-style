@@ -73,4 +73,11 @@
     transform: translateX(-50%);
     width: 100%;
   }
+  .hero-price__pill {
+    @include pill(
+      $bg-color: $hero-bg,
+      $text-color: $heading-accent-color,
+      $rounded: false
+    );
+  }
 }
