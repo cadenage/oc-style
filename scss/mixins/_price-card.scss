@@ -1,0 +1,62 @@
+@use '../variables/colors/colors' as *;
+@use 'mq' as *;
+@use 'type' as *;
+@use 'oc-card' as *;
+@use 'pill' as *;
+
+@mixin price-card {
+    @include oc-card(
+      $isGrey: false,
+      $padding: 1rem,
+      $padding-tablet: 1.5rem
+    );
+    >div {
+        &:not(:last-of-type) {
+            margin-bottom: .75rem;
+        }
+    }
+    &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  &__body {
+    @include small-text;
+  }
+  &__footer {
+    border-top: 1px solid $card-border-color;
+    padding-top: .75rem;
+  }
+  &__price {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    .price-label {
+      @include body;
+    }
+    .price-value {
+      @include body;
+      font-weight:600;
+      @include mq($tablet) {
+        font-size: 1.5rem;
+      }
+      .price-schedule {
+        @include body(false);
+        font-weight:400;
+      }
+    }
+    .price-discount {
+      @include body(false);
+      text-decoration: line-through;
+    }
+  }
+  &__cta {
+    &:not(:last-of-type) {
+      margin-bottom: 1rem;
+    }
+  }
+  &__annual-rate {
+    @include body(false);
+    font-weight: 500;
+  }
+}

@@ -5,6 +5,7 @@
 @use "../mixins/oc-card" as *;
 @use "../mixins/pill" as *;
 @use "../mixins/list-reset" as *;
+@use "../mixins/price-card" as *;
 
 .hero-content {
   &__left {
@@ -57,15 +58,13 @@
   }
 }
 .hero-price-card {
-  background-color: #fff;
-  margin: 0 -1rem;
-  padding: 1rem;
+  @include price-card;
+  @include mq($desktop, $max-width: true) {
+    margin: 0 -1rem;
+    border: none;
+    border-radius: 0;
+  }
   @include mq($desktop) {
-    @include oc-card(
-      $isGrey: false,
-      $padding: 1rem,
-      $padding-tablet: 1.5rem
-    );
     margin: 0;
     max-width: 25rem;
     position:absolute;
@@ -74,55 +73,4 @@
     transform: translateX(-50%);
     width: 100%;
   }
-  > div[class^="hero-price-card__"] {
-    &:not(:last-of-type) {
-      margin-bottom: .75rem;
-    }
-  }
-  &__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  &__body {
-    @include small-text;
-  }
-  &__footer {
-    border-top: 1px solid $card-border-color;
-    padding-top: .75rem;
-  }
-  &__price {
-    display: flex;
-    align-items: baseline;
-    gap: .5rem;
-    .price-label {
-      @include body;
-    }
-    .price-value {
-      @include body;
-      font-weight:600;
-      @include mq($tablet) {
-        font-size: 1.5rem;
-      }
-      .price-schedule {
-        @include body(false);
-        font-weight:400;
-      }
-    }
-    .price-discount {
-      @include body(false);
-      text-decoration: line-through;
-    }
-  }
-  &__annual-rate {
-    @include body(false);
-    font-weight: 500;
-  }
-}
-.hero-price__pill {
-  @include pill(
-    $bg-color: $hero-bg,
-    $text-color: $heading-accent-color,
-    $rounded: false
-  );
 }
