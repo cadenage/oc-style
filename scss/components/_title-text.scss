@@ -40,10 +40,23 @@
             justify-content: space-between;
             align-items: end;
         }
-        >div {
-            margin-bottom: 0 !important;
+    }
+    &__split,
+    &__left {
+        > div {
+            &:not(:last-of-type){
+                margin-bottom: 1.5rem;
+            }
         }
         .title-text__title {
+            text-align: left;
+        }
+        .title-text__text {
+            @include mq($desktop) {
+                max-width:none;
+            }
+        }
+        .title-text__button {
             text-align: left;
         }
     }

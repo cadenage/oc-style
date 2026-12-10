@@ -1,0 +1,49 @@
+@use "../variables/colors" as *;
+@use "../mixins/mq" as *;
+@use "../mixins/type" as *;
+@use "../mixins/list-reset" as *;
+@use "../mixins/pill" as *;
+.work-with {
+    &__container {
+        background-color: $surface-dark;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        @include mq($tablet) {
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 4rem;
+        }
+    }
+    &__image {
+        img {
+            max-width: 25rem;
+            height: auto;
+        }
+    }
+    &__content {
+        color: #fff;
+        .eyebrow__left {
+            color: #fff;
+        }
+    }
+    &__features {
+        ul{
+            @include list-reset;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        li {
+            @include pill($surface-dark-raised, #fff);
+            border: 1px solid $border-dark-color;
+            display: flex;
+            gap: .5rem;
+            align-items: center;
+            padding: .5rem 1rem;
+            i {
+                color: $eyebrow-border-color;
+            }
+        }
+    }
+}

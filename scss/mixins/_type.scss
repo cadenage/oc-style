@@ -32,7 +32,7 @@
     }
 }
 @mixin eyebrow($left: false) {
-    color: $heading-accent-color !important;
+    color: $heading-accent-color;
     font-family: $serif;
     font-size: 1rem;
     font-weight: 700;

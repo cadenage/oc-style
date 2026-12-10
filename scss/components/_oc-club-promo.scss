@@ -10,6 +10,13 @@
     display: flex;
     flex-wrap: wrap;
     gap: 2rem;
+    &__content {
+        >div {
+            &:not(:last-of-type) {
+                margin-bottom: 1.5rem;
+            }
+        }
+    }
     @include mq($tablet) {
         flex-wrap: nowrap;
         gap: 4rem;
@@ -37,6 +44,9 @@
         @include price-card;
         max-width: 25rem;
         margin: auto 0;
+        @include mq($desktop) {
+            min-width: 25rem;
+        }
     }
     &__pill {
         @include pill(
