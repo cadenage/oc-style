@@ -12,13 +12,14 @@
         @include mq($tablet) {
             align-items: center;
             flex-wrap: nowrap;
-            gap: 4rem;
+            gap: 5rem;
         }
     }
     &__image {
         img {
-            max-width: 25rem;
+            max-width: 40rem;
             height: auto;
+            width: 100%
         }
     }
     &__content {
