@@ -1,0 +1,49 @@
+@use "../variables/colors" as *;
+@use "../mixins/type" as *;
+@use "../mixins/mq" as *;
+@use "../mixins/list-reset" as *;
+@use "../mixins/pill" as *;
+@use "../mixins/checkmark-list-item" as *;
+@use "../mixins/price-card" as *;
+
+.oc-club-promo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    @include mq($tablet) {
+        flex-wrap: nowrap;
+        gap: 4rem;
+    }
+    &__features {
+        @include list-reset;
+        li {
+            @include checkmark-list-item;
+        }
+    }
+    &__body {
+        p {
+            @include body;
+            margin-bottom: 1.5rem;
+        }
+    }
+    &__right {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+}
+.club-price {
+    &-card {
+        @include price-card;
+        max-width: 25rem;
+        margin: auto 0;
+    }
+    &__pill {
+        @include pill(
+            $bg-color: $hero-bg,
+            $text-color: $heading-accent-color,
+            $rounded: false
+        );
+    }
+
+}
