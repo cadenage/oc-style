@@ -8,7 +8,6 @@
         background-color: $surface-dark;
         display: flex;
         flex-wrap: wrap;
-        gap: 2rem;
         @include mq($tablet) {
             align-items: center;
             flex-wrap: nowrap;
@@ -19,7 +18,10 @@
         img {
             max-width: 40rem;
             height: auto;
-            width: 100%
+            width: 100%;
+            @include mq($desktop) {
+                min-width: 33rem;
+            }
         }
     }
     &__content {
