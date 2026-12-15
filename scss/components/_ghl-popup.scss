@@ -10,7 +10,7 @@
 //   #overlay.show (fixed, scrolls)
 //     .popup-body.hl_main_popup.show#hl_main_popup-<id>
 //       .closeLPModal > img            (GHL's close control)
-//       .drop-zone-draggable > rows    (your content: custom HTML + Form element)
+//       .drop-zone-draggable > rows    (your content: custom HTML or Heading + Form element)
 //
 // GHL sets the popup's position, left, right, transform and width with !important on
 // #hl_main_popup-<id>.popup-body, so those properties need !important here too.
@@ -85,15 +85,36 @@ $close-size: 2.5rem;     // 40px, above the 24px WCAG 2.2 minimum target
         }
     }
 
-    // Your custom-HTML header
-    .modal-title {
+    // Popup title: your custom-HTML .modal-title, or a GHL Heading element
+    .modal-title,
+    .c-heading h1,
+    .c-heading h2,
+    .c-heading h3 {
         @include subheadline;
         color: $primary-text-color;
         line-height: $title-line;
         margin: 0 0 1.5rem;
         padding-right: $close-size + 1rem; // keep text clear of the close button
+        text-align: left;
         @include mq($tablet) {
             font-size: 3.125rem;
+        }
+    }
+    // The script focuses the title when the popup opens (so it's announced);
+    // it isn't interactive, so no focus ring
+    .modal-title:focus,
+    .c-heading h1:focus,
+    .c-heading h2:focus,
+    .c-heading h3:focus {
+        outline: none;
+    }
+    // GHL sets its Heading element's size with !important (.heading-<id> h1)
+    .c-heading h1,
+    .c-heading h2,
+    .c-heading h3 {
+        font-size: 2.5rem !important;
+        @include mq($tablet) {
+            font-size: 3.125rem !important;
         }
     }
     .modal-text {
