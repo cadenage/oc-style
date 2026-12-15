@@ -1,0 +1,112 @@
+@use "../variables/colors" as *;
+@use "../variables/fonts" as *;
+@use "../mixins/mq" as *;
+@use "../mixins/type" as *;
+@use "../mixins/outline" as *;
+
+// GHL website popup, styled as the OC dialog. Figma: Work with Dana — form dialog (13:442).
+// Markup verified on the live page (Dec 2026):
+//   #overlay.show (fixed, scrolls)
+//     .popup-body.hl_main_popup.show#hl_main_popup-<id>
+//       .closeLPModal > img            (GHL's close control)
+//       .drop-zone-draggable > rows    (your content: custom HTML + Form element)
+//
+// GHL sets the popup's position, left, right, transform and width with !important on
+// #hl_main_popup-<id>.popup-body, so those properties need !important here too.
+// #overlay + two classes outranks GHL's id + one class.
+$popup: "#overlay .popup-body.hl_main_popup";
+$popup-pad-sm: 1.5rem;
+$popup-pad: 3rem;
+$title-line: 4rem;       // OC/Subheadline line height (64px)
+$close-size: 2.5rem;     // 40px, above the 24px WCAG 2.2 minimum target
+
+#{$popup} {
+    // Centered in the window, never taller than it, with space on every side
+    border-radius: .75rem;
+    box-shadow: 0 .625rem 1.875rem rgba(0, 0, 0, .1);
+    display: flex;
+    flex-direction: column;
+    left: 50% !important;
+    margin: 0 !important;
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    max-width: 45rem; // 720px
+    overflow: hidden;
+    padding: $popup-pad-sm !important;
+    position: fixed !important;
+    right: auto !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: calc(100% - 2rem) !important;
+    @include mq($tablet) {
+        max-height: calc(100vh - 4rem);
+        max-height: calc(100dvh - 4rem);
+        padding: $popup-pad !important;
+    }
+
+    // Content scrolls inside the dialog; the close button stays put
+    .drop-zone-draggable {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    // Close: 40px pale circle with the Font Awesome xmark, on the title row
+    .closeLPModal {
+        @include outline;
+        align-items: center;
+        background-color: $card-bg; // #f5f7fe
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        height: $close-size;
+        justify-content: center;
+        right: $popup-pad-sm;
+        top: $popup-pad-sm + ($title-line - $close-size) * .5;
+        width: $close-size;
+        z-index: 2;
+        @include mq($tablet) {
+            right: $popup-pad;
+            top: $popup-pad + ($title-line - $close-size) * .5;
+        }
+        &:hover {
+            background-color: $card-border-color;
+        }
+        img {
+            display: none;
+        }
+        // Font Awesome Free "xmark" (CC BY 4.0, fontawesome.com), drawn as a mask so it takes `color`
+        &::before {
+            background-color: $primary-text-color;
+            content: "";
+            height: 1rem;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'%3E%3Cpath d='M342.6 150.6a32 32 0 0 0-45.3-45.3L192 210.7 86.6 105.4a32 32 0 0 0-45.3 45.3L146.7 256 41.4 361.4a32 32 0 0 0 45.3 45.3L192 301.3l105.4 105.3a32 32 0 0 0 45.3-45.3L237.3 256z'/%3E%3C/svg%3E") center / contain no-repeat;
+            width: .75rem;
+        }
+        @media (forced-colors: active) {
+            border: 1px solid CanvasText;
+            &::before {
+                background-color: CanvasText;
+            }
+        }
+    }
+
+    // Your custom-HTML header
+    .modal-title {
+        @include subheadline;
+        color: $primary-text-color;
+        line-height: $title-line;
+        margin: 0 0 1.5rem;
+        padding-right: $close-size + 1rem; // keep text clear of the close button
+        @include mq($tablet) {
+            font-size: 3.125rem;
+        }
+    }
+    .modal-text {
+        @include body(false);
+        color: $muted-text-color;
+        line-height: 1.5rem;
+        margin: 0 0 1.5rem;
+    }
+}
