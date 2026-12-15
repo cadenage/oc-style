@@ -1,0 +1,21 @@
+@use "sass:list";
+@use "sass:map";
+
+// Font Awesome Free icons (CC BY 4.0, fontawesome.com) drawn as CSS masks, so they
+// take the element's background-color. Use on a ::before/::after with content: "".
+$icon-paths: (
+    "xmark": ("0 0 384 512", "M342.6 150.6a32 32 0 0 0-45.3-45.3L192 210.7 86.6 105.4a32 32 0 0 0-45.3 45.3L146.7 256 41.4 361.4a32 32 0 0 0 45.3 45.3L192 301.3l105.4 105.3a32 32 0 0 0 45.3-45.3L237.3 256z"),
+    "check": ("0 0 448 512", "M438.6 105.4a32 32 0 0 1 0 45.3l-256 256a32 32 0 0 1-45.3 0l-128-128a32 32 0 0 1 45.3-45.3L160 338.7l233.4-233.3a32 32 0 0 1 45.3 0z"),
+);
+
+@mixin icon-mask($name, $color, $width, $height: 1rem) {
+    $icon: map.get($icon-paths, $name);
+    background-color: $color;
+    content: "";
+    height: $height;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='#{list.nth($icon, 1)}'%3E%3Cpath d='#{list.nth($icon, 2)}'/%3E%3C/svg%3E") center / contain no-repeat;
+    width: $width;
+    @media (forced-colors: active) {
+        background-color: CanvasText;
+    }
+}
