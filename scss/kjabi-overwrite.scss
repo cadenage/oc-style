@@ -1,4 +1,5 @@
 @use "variables/colors" as *;
+@use "variables/fonts" as *;
 @use "mixins" as *;
 
 :root {
@@ -23,10 +24,16 @@
     }
 }
 body .text-output.text-output {
-  line-height: 1.6;
+    line-height: 1.6;
 }
 body {
     color: $primary-text-color;
+    font-family: $sans-serif;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+}
+* {
+    box-sizing: border-box;
 }
 a,
 button,
@@ -34,6 +41,17 @@ input,
 select,
 textarea {
     @include outline;
+}
+button {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    cursor: pointer;
 }
 h1 {
     @include headline;

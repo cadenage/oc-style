@@ -1,13 +1,217 @@
 @use '../variables/colors' as *;
 @use '../mixins/mq' as *;
 @use '../mixins/outline' as *;
+@use '../mixins/type' as *;
+@use '../mixins/list-reset' as *;
 
 @mixin icon-button-shape {
     border-radius: 50%;
     padding: .5rem;
     height: 2.25rem;
 }
+$header-bar-height: 5rem;
+.header {
+    border-bottom: 1px solid $divider-color;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    height: $header-bar-height;
+    padding: 1rem;
+    a, button {
+        @include nav-link;
+        text-decoration: none;
+    }
+    ul {
+        @include list-reset;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+    &__logo {
+        picture {
+            display: block;
+        }
+        a {
+            display: block;
+        }
+        img {
+            height: auto;
+            width: 10rem;
+            @include mq($tablet) {
+                width: 11.25rem;     
+            }
+        }
+    }
+    &__nav-menu {
+        position: fixed;
+        inset: $header-bar-height 0 0;
+        background-color: $white;
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        opacity: 0;
+        transition: opacity, display;
+        transition-behavior: allow-discrete;
+        transition-duration: .2s;
+        overflow-y: auto;
+        overscroll-behavior: contain; 
+        padding-bottom: env(safe-area-inset-bottom, 0);
+        @include mq($tablet) {
+            background-color: transparent;
+            display: block;
+            opacity: 1;
+            position:static;
+            width: auto;
+            &--mobile {
+                display: none;
+            }
+        }
+        ul {
+            @include mq($tablet, true) {
+                display: block;
+            }
+            li {
+                border-bottom: 1px solid $divider-color;
+                display: block;
+                text-align: left;
+                @include mq($tablet) {
+                    border-bottom: none;
+                }
+                a, button {
+                    display: flex;
+                    justify-content: space-between;
+                    padding: 1rem;
+                    position: relative;
+                    width: 100%;
+                    padding-right: 3rem; // room for the chevron
+                    // Mobile menu chevron (::after is the hover/focus bar)
+                    &::before {
+                        @include fa-icon("\f054");
+                        position: absolute;
+                        right: 1rem;
+                        top: 50%;
+                        translate: 0 -50%;
+                        @include mq($tablet) {
+                            content: none;
+                        }
+                    }
+                    @include mq($tablet) {
+                        padding: .5rem 0;
+                        display: block;
+                        
+                        &:after {
+                            content: "";
+                        }
+                    }
+                    &:hover,
+                    &:focus {
+                        &:after {
+                            content: "";
+                            background-color: $button-primary-bg;
+                            position: absolute;
+                            left: 0;
+                            top: 0;
+                            width: 3px;
+                            height: 100%;
+                            @include mq($tablet) {
+                                bottom: 0;
+                                top: auto;
+                                width: 100%;
+                                height: 3px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    &__utility-list {
+        a {
+            @include icon-button-shape;
+            &:hover,
+            &:focus {
+                background-color:#f9fafbff;
+            }
+        }
+    }
+    &__utility-mobile-toggle-button {
+        .menu-open {
+            display: none;
+        }
+        .fa-bars {
+            display: block;
+        }
+        &[aria-expanded="true"] {
+            .fa-bars {
+                display: none;
+            }
+            .menu-open {
+                display: block;
+            }
+        }
+        @include mq($tablet) {
+            display: none;
+        }
+    }
+    &__login--bar { 
+        display: none;
+        @include mq($tablet) {
+            display: block;
+        } 
+    }
+    &__login--menu {
+        border-top: 1px solid $divider-color;
+        text-align: center;
+        padding: 1.5rem 1.5rem 2rem;
+        @include mq($tablet) {
+            display: none;
+        } 
+    }
+    &__cart {
+        a {
+            position: relative;
+            .header__cart-count {
+                align-items: center;
+                background-color: $heading-accent-color;
+                border-radius: 50%;
+                color: #fff;
+                display: inline-flex;
+                font-size: .75rem;
+                font-weight: 700;
+                justify-content: center;
+                line-height: 1;
+                position: absolute;
+                top: -.25rem;
+                right: -.25rem;
+                width: 1.25rem;
+                height: 1.25rem;
+                &[hidden] {
+                    display: none;
+                }
+            }
+        }
+    }
+    &.is-menu-open {
+        .header__nav-menu {
+            display: flex;
+            opacity: 1;
+            @starting-style {
+                opacity: 0;
+            }
+        }
+    }
+}
 
+.oc-menu-open {
+    @include mq($tablet, true) {
+        overflow: hidden;
+    }
+}
+
+
+
+// LEAVE FOR CLUB PAGE
 .header {
     .mega-menu-link {
         @include outline;

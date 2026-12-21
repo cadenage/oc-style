@@ -150,3 +150,7 @@
     font-weight: 500;
     line-height: 1.5rem;
 }
+@mixin fa-icon($icon) {
+    content: $icon;
+    font-family: $font-awesome;
+}

@@ -1,0 +1,62 @@
+@use "../variables/colors" as *;
+@use "../variables/fonts" as *;
+@use "type" as *;
+
+// Dark pill: email field with a round arrow button inside it (footer Monthly Mojo).
+// Used by the footer's preview form. The GHL form gets matching rules in its own CSS.
+@mixin email-pill-field {
+    align-items: center;
+    background-color: $surface-dark-raised;
+    border: 1px solid $border-dark-color;
+    border-radius: 2rem;
+    display: flex;
+    gap: .5rem;
+    padding: .5rem .5rem .5rem 1.5rem;
+    &:has(input:focus) { // the button shows its own focus ring
+        outline: .13rem solid #fff;
+        outline-offset: .13rem;
+    }
+}
+
+@mixin email-pill-input {
+    background: transparent;
+    border: 0;
+    color: #fff;
+    flex: 1;
+    font-family: $sans-serif;
+    font-size: 1rem; // 16px keeps iOS from zooming on focus
+    line-height: 1.5rem;
+    min-width: 0;
+    padding: 0;
+    &::placeholder {
+        color: rgba(255, 255, 255, .6);
+        opacity: 1;
+    }
+    &:focus {
+        outline: none; // the pill shows focus-within
+    }
+}
+
+@mixin email-pill-button {
+    align-items: center;
+    background-color: #fff;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    flex: none;
+    height: 2.5rem;
+    justify-content: center;
+    padding: 0;
+    width: 2.5rem;
+    color: $surface-dark;
+    &::before {
+        @include fa-icon("\f061"); // arrow-right
+        font-size: 1rem;
+        font-weight: 900;
+        line-height: 1;
+    }
+    &:hover {
+        background-color: $divider-color;
+    }
+}
