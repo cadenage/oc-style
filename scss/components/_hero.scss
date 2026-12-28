@@ -7,6 +7,9 @@
 @use "../mixins/list-reset" as *;
 @use "../mixins/price-card" as *;
 
+.breadcrumb {
+  @include small-text;
+}
 .hero-content {
   &__left {
     > div {
@@ -56,6 +59,30 @@
       }
     }
   }
+  &__byline {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+}
+//byline
+.profile-img {
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  @include mq($desktop) {
+    width: 4rem;
+    height: 4rem;
+  }
+}
+.author-info {
+  span {
+    @include body(false);
+  }
+  p {
+    font-weight: 500;
+  }
 }
 .hero-price-card {
   @include price-card;
@@ -98,6 +125,19 @@
         rgba($swat-sage, 0.34) 0%,
         rgba($swat-sage, 0) 100%
       );
+    }
+    .breadcrumb {
+      a {
+        color: #fff;
+      }
+    }
+    .highlight {
+      color: $swat-sage;
+    }
+    .hero-content {
+      .hero__left {
+        color: #fff;
+      }
     }
   }
 }
