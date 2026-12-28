@@ -48,7 +48,7 @@
         gap:.5rem;
         align-items: baseline;
         .tier-card__value--title {
-            @include card-value;
+            @include card-value($bigger: true);
         }
         .tier-card__value--small {
             @include small-text;

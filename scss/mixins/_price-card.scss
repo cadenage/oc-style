@@ -36,6 +36,9 @@
     }
     .price-value {
       @include card-value;
+      .oc-club-promo & {
+        @include card-value($bigger: true);
+      }
       .price-schedule {
         @include body(false);
         font-weight:400;

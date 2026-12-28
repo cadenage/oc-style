@@ -9,9 +9,8 @@
         margin-bottom: 1rem;
     }
     &:before {
-        content: "\f058";
+        @include fa-icon("\f058");
         color: $card-border-green;
-        font-family: "Font Awesome 7 Sharp";
         font-size: 1.25rem;
         font-weight: 900;
         left: 0;

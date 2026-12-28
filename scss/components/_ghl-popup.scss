@@ -17,7 +17,7 @@
 // #overlay + two classes outranks GHL's id + one class.
 $popup: "#overlay .popup-body.hl_main_popup";
 $popup-pad-sm: 1.5rem;
-$popup-pad: 3rem;
+$popup-pad: 2rem;
 $title-line: 4rem;       // OC/Subheadline line height (64px)
 $close-size: 2.5rem;     // 40px, above the 24px WCAG 2.2 minimum target
 
@@ -43,6 +43,9 @@ $close-size: 2.5rem;     // 40px, above the 24px WCAG 2.2 minimum target
         max-height: calc(100vh - 4rem);
         max-height: calc(100dvh - 4rem);
         padding: $popup-pad !important;
+    }
+    @include mq($desktop) {
+        max-height: 65vh;
     }
 
     // Content scrolls inside the dialog; the close button stays put

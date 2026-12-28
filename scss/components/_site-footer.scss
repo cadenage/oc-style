@@ -136,10 +136,13 @@
         line-height: 1.5rem;
         margin: 0 0 1rem;
     }
+    // The form inside the iframe has .5rem padding so its focus rings aren't
+    // clipped; pull the iframe out by the same amount so the pill lines up.
     &__mojo-form iframe {
         border: 0;
         display: block;
-        width: 100%;
+        margin: -.5rem;
+        width: calc(100% + 1rem);
     }
 
     // Legal bar

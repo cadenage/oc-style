@@ -66,7 +66,7 @@
   }
   @include mq($desktop) {
     margin: 0;
-    max-width: 25rem;
+    max-width: 28rem;
     position:absolute;
     bottom: 3.5rem;
     left: 50%;
@@ -79,5 +79,25 @@
       $text-color: $heading-accent-color,
       $rounded: false
     );
+  }
+}
+
+//COURSE DETAILS
+.hero {
+  &--swat125 {
+    background-color: $swat-bg;
+    background-image: radial-gradient(
+      circle 14.84rem at 63.97% 13.34rem,
+      rgba($swat-sage, 0.34) 0%,
+      rgba($swat-sage, 0) 100%
+    );
+    background-repeat: no-repeat;
+    @include mq($desktop) {
+      background-image: radial-gradient(
+        circle 24.38rem at calc(50% + 30.63rem) 50%,
+        rgba($swat-sage, 0.34) 0%,
+        rgba($swat-sage, 0) 100%
+      );
+    }
   }
 }
