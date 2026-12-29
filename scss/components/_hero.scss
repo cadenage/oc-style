@@ -55,6 +55,9 @@
         @include small-text;
         i {
           color: $heading-accent-color;
+          .hero--swat125 & {
+            color: #fff;
+          }
         }
       }
     }
@@ -134,10 +137,10 @@
     .highlight {
       color: $swat-sage;
     }
-    .hero-content {
-      .hero__left {
-        color: #fff;
-      }
+    
+    .hero-content__left {
+      color: #fff;
     }
+    
   }
 }
